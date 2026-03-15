@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>反诈测试</title>
+<style>
+body{background:#1a1a2e;color:#fff;font-family:sans-serif;padding:20px}
+h1{text-align:center;margin-top:20px}
+.d{display:block;width:90%;margin:12px auto;padding:15px;background:#667eea;color:#fff;border:none;border-radius:50px;font-size:16px;text-align:center}
+.o{display:block;width:100%;padding:16px;margin:10px 0;background:rgba(255,255,255,0.05);border:2px solid rgba(255,255,255,0.1);border-radius:12px;color:#fff;font-size:15px;text-align:left}
+</style>
+</head>
+<body>
+<div id="p1">
+<div style="text-align:center;font-size:60px">🛡️</div>
+<h1>反诈能力测试</h1>
+<p style="text-align:center;color:#8892b0">10道题测测你的防骗等级</p>
+<div class="d" onclick="start()">🎯 开始测试</div>
+</div>
+<div id="p2" style="display:none">
+<p style="color:#8892b0"><span id="n">1</span>/10</p>
+<p id="q" style="font-size:15px;line-height:1.5;margin:15px 0"></p>
+<div id="o"></div>
+</div>
+<div id="p3" style="display:none">
+<div style="text-align:center;font-size:80px" id="ri">👑</div>
+<h1 id="rt">反诈王者</h1>
+<p id="rs" style="text-align:center;color:#8892b0;margin-bottom:20px"></p>
+<div style="text-align:center;margin:30px 0">
+<span id="sc" style="font-size:48px;background:linear-gradient(135deg,#FFD700,#FFA500);-webkit-background-clip:text;-webkit-text-fill-color:transparent">10/10</span>
+</div>
+<div class="d" onclick="location.reload()">🔄 再测一次</div>
+</div>
+<script>
+var d=[
+{q:"孙子住院急需钱？",o:["A. 马上打钱","B. 先核实"],a:1},
+{q:"公安局FaceTime？",o:["A. 配合转账","B. 直接挂断"],a:1},
+{q:"老同学砍一刀？",o:["A. 点进去帮忙","B. 陌生链接不点"],a:1},
+{q:"医保卡停用短信？",o:["A. 点链接激活","B. 是诈骗"],a:1},
+{q:"中奖短信8万元？",o:["A. 赶紧加微信","B. 天上不掉馅饼"],a:1},
+{q:"投10万翻倍？",o:["A. 机会难得","B. 高收益是诈骗"],a:1},
+{q:"快递中奖卡188元？",o:["A. 扫码领钱","B. 陌生快递是诈骗"],a:1},
+{q:"淘宝双倍退款？",o:["A. 告诉验证码","B. 验证码不能给"],o:["A. 告诉验证码","B. 验证码不能给"],a:1},
+{q:"爱心捐款链接？",o:["A. 马上转发","B. 先核实真伪"],a:1},
+{q:"搞钱群日入过万？",o:["A. 跟着做","B. 是托，赶快退群"],a:1}
+];
+var c=0,s=0;
+function start(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="block";show()}
+function show(){var x=d[c];document.getElementById("n").innerText=c+1;document.getElementById("q").innerText=x.q;var b=document.getElementById("o");b.innerHTML="";for(var i=0;i<x.o.length;i++){var y=document.createElement("div");y.className="o";y.innerText=x.o[i];y.onclick=(function(j){return function(){pk(j)};})(i);b.appendChild(y)}}
+function pk(i){var x=d[c],bs=document.getElementById("o").children;for(var j=0;j<bs.length;j++){bs[j].style.pointerEvents="none";if(j===x.a)bs[j].style.borderColor="#4ADE80"}if(i===x.a)s++;else bs[i].style.borderColor="#EF4444";setTimeout(function(){c++;if(c>=d.length)end();else show()},500)}
+function end(){document.getElementById("p2").style.display="none";document.getElementById("p3").style.display="block";var r=s<=3?{i:"🥉",t:"反诈小白",s:"很危险！"}:s<=6?{i:"🥈",t:"反诈青铜",s:"还需加强"}:s<=9?{i:"🥇",t:"反诈黄金",s:"棒棒的！"}:{i:"👑",t:"反诈王者",s:"击败99%"};document.getElementById("ri").innerText=r.i;document.getElementById("rt").innerText=r.t;document.getElementById("rs").innerText=r.s;document.getElementById("sc").innerText=s+"/10"}
+</script>
+</body>
+</html>
